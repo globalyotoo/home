@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yotoo International | 北京云途(Yotoo)国际文化交流</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --un-blue: #4C8CCA; --deep-sea: #1e3a8a; --light-gray: #F8F9FA; }
+        [x-cloak] { display: none !important; }
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; scroll-behavior: smooth; }
+        .bg-un-blue { background-color: var(--un-blue); }
+        .text-un-blue { color: var(--un-blue); }
+        .border-un-blue { border-color: var(--un-blue); }
+        .hero-gradient { background: linear-gradient(rgba(30,58,138,0.85), rgba(30,58,138,0.7)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80') center/cover; }
+    </style>
+</head>
+<body x-data="siteController()" class="text-gray-900 bg-white">
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur shadow-sm border-b">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-un-blue text-white w-10 h-10 rounded flex items-center justify-center font-bold text-xl shadow-md">Y</div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-gray-800" x-text="t('brand')"></h1>
+                    <p class="text-[9px] uppercase tracking-widest text-gray-400">Knowledge & Partnership Catalyst</p>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-6 text-sm font-semibold">
+                <template x-for="link in t('nav')">
+                    <a :href="link.url" class="hover:text-un-blue transition-colors" x-text="link.name"></a>
+                </template>
+                <button @click="lang = lang === 'zh' ? 'en' : 'zh'" class="ml-4 px-3 py-1 border border-un-blue text-un-blue rounded-full text-xs hover:bg-un-blue hover:text-white transition">
+                    <span x-text="lang === 'zh' ? 'English' : '中文'"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-gradient min-h-screen flex items-center pt-20 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl">
+                <h2 class="text-5xl md:text-7xl font-extrabold mb-8 leading-tight" x-text="t('heroTitle')"></h2>
+                <p class="text-xl md:text-2xl text-blue-50 mb-12 font-light leading-relaxed" x-text="t('heroSubtitle')"></p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#experts" class="bg-un-blue px-8 py-4 rounded-xl font-bold shadow-lg hover:bg-blue-600 transition" x-text="t('btnExpert')"></a>
+                    <a href="#work" class="bg-white/10 backdrop-blur-md border border-white/30 px-8 py-4 rounded-xl font-bold hover:bg-white/20 transition" x-text="t('btnImpact')"></a>
+                    <a href="#ecosoc" class="bg-white/10 backdrop-blur-md border border-white/30 px-8 py-4 rounded-xl font-bold hover:bg-white/20 transition" x-text="t('btnEcosoc')"></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 bg-light-gray">
+        <div class="container mx-auto px-6">
+            <h3 class="text-center text-3xl font-bold mb-16 text-un-blue" x-text="t('propTitle')"></h3>
+            <div class="grid md:grid-cols-3 gap-12">
+                <template x-for="item in t('propCards')">
+                    <div class="bg-white p-10 rounded-2xl shadow-sm border-t-4 border-un-blue hover:shadow-md transition">
+                        <h4 class="text-xl font-bold mb-4" x-text="item.title"></h4>
+                        <p class="text-gray-500 leading-relaxed" x-text="item.desc"></p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold mb-8 text-un-blue" x-text="t('aboutTitle')"></h3>
+                    <p class="text-lg text-gray-600 mb-12 italic border-l-4 border-un-blue pl-6 bg-blue-50 py-6" x-text="t('aboutContent')"></p>
+                    
+                    <div class="bg-gray-50 p-8 rounded-2xl">
+                        <p class="font-bold mb-4" x-text="t('ceoTitle')"></p>
+                        <p class="text-gray-700 italic mb-6 leading-relaxed" x-text="t('ceoQuote')"></p>
+                        <p class="font-bold text-un-blue text-sm">— <span x-text="t('ceoName')"></span>, CEO</p>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80" alt="Bridge building">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experts" class="py-24 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-4xl font-bold mb-6" x-text="t('expTitle')"></h3>
+            <p class="text-gray-500 max-w-2xl mx-auto mb-16" x-text="t('expDesc')"></p>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-left mb-12">
+                <template x-for="point in t('expPoints')">
+                    <div class="p-8 border border-gray-100 rounded-2xl hover:border-un-blue transition">
+                        <h4 class="font-bold text-lg mb-4 text-un-blue" x-text="point.title"></h4>
+                        <p class="text-sm text-gray-500" x-text="point.desc"></p>
+                    </div>
+                </template>
+            </div>
+            <button class="bg-un-blue text-white px-10 py-3 rounded-xl font-bold" x-text="t('btnJoin')"></button>
+        </div>
+    </section>
+
+    <section id="work" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h3 class="text-3xl font-bold mb-16" x-text="t('workTitle')"></h3>
+            <div class="grid lg:grid-cols-2 gap-10">
+                <template x-for="proj in t('projects')">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm flex flex-col md:flex-row border border-gray-100">
+                        <div class="md:w-1/3 bg-slate-200">
+                            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80" class="h-full object-cover">
+                        </div>
+                        <div class="p-8 md:w-2/3">
+                            <span class="text-xs font-bold text-un-blue tracking-widest uppercase mb-2 block" x-text="proj.tag"></span>
+                            <h4 class="text-xl font-bold mb-4" x-text="proj.name"></h4>
+                            <div class="space-y-3 text-sm text-gray-600">
+                                <p><strong>Challenge:</strong> <span x-text="proj.challenge"></span></p>
+                                <p><strong>Outcome:</strong> <span x-text="proj.outcome"></span></p>
+                            </div>
+                            <div class="mt-6 flex gap-2">
+                                <template x-for="sdg in proj.sdgs">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-[10px] font-bold" x-text="'SDG '+sdg"></span>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-y">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-3xl font-bold mb-12" x-text="t('sdgTitle')"></h3>
+            <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+                <template x-for="i in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]">
+                    <div @click="alert(lang==='zh'?'项目示例: SDG 13 - 通过碳中和论坛推进气候行动对话。':'Example: SDG 13 - Advancing climate action via Carbon Neutrality Forums.')" 
+                         class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center cursor-pointer hover:scale-110 transition shadow-sm"
+                         :class="i === 13 ? 'ring-4 ring-un-blue bg-un-blue text-white' : ''">
+                        <span class="font-bold text-xl" x-text="i"></span>
+                    </div>
+                </template>
+            </div>
+            <p class="mt-8 text-gray-400 text-sm" x-text="t('sdgInstruction')"></p>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-slate-900 text-white">
+        <div class="container mx-auto px-6">
+            <h3 class="text-3xl font-bold text-center mb-16" x-text="t('servTitle')"></h3>
+            <div class="grid md:grid-cols-4 gap-8 mb-20">
+                <template x-for="serv in t('servPillars')">
+                    <div class="p-8 border border-white/10 rounded-2xl hover:bg-white/5 transition">
+                        <h4 class="font-bold text-lg mb-4 text-un-blue" x-text="serv.name"></h4>
+                        <p class="text-sm text-gray-400 leading-relaxed" x-text="serv.desc"></p>
+                    </div>
+                </template>
+            </div>
+            <div class="text-center bg-white/5 p-12 rounded-3xl border border-white/10">
+                <h4 class="text-2xl font-bold mb-8" x-text="t('collTitle')"></h4>
+                <div class="grid md:grid-cols-3 gap-8 text-left mb-10">
+                    <template x-for="guide in t('audienceGuide')">
+                        <div>
+                            <p class="font-bold text-un-blue mb-2" x-text="guide.target"></p>
+                            <p class="text-sm text-gray-400" x-text="guide.desc"></p>
+                        </div>
+                    </template>
+                </div>
+                <button class="bg-un-blue text-white px-10 py-4 rounded-xl font-bold" x-text="t('btnColl')"></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosoc" class="py-24 bg-white">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-20">
+            <div>
+                <h3 class="text-3xl font-bold mb-8 text-un-blue" x-text="t('ecoTitle')"></h3>
+                <div class="bg-blue-50 p-8 rounded-2xl border-l-8 border-un-blue mb-8">
+                    <p class="text-lg italic text-gray-700 leading-relaxed" x-text="t('ecoPledge')"></p>
+                </div>
+                <button class="text-un-blue font-bold flex items-center group">
+                    <span x-text="t('btnSupport')"></span>
+                    <span class="ml-2 group-hover:translate-x-2 transition">→</span>
+                </button>
+            </div>
+            <div id="contact" class="bg-gray-50 p-10 rounded-3xl border shadow-sm">
+                <h3 class="text-2xl font-bold mb-8" x-text="lang === 'zh'?'发送消息':'Send Message'"></h3>
+                <form class="space-y-4">
+                    <input type="text" :placeholder="lang==='zh'?'姓名':'Name'" class="w-full p-3 rounded-lg border focus:ring-2 focus:ring-un-blue outline-none">
+                    <input type="email" :placeholder="lang==='zh'?'电子邮箱':'Email'" class="w-full p-3 rounded-lg border focus:ring-2 focus:ring-un-blue outline-none">
+                    <select class="w-full p-3 rounded-lg border focus:ring-2 focus:ring-un-blue outline-none">
+                        <option x-text="lang==='zh'?'合作咨询':'Partnership Inquiry'"></option>
+                        <option x-text="lang==='zh'?'支持 ECOSOC 申请':'Support for ECOSOC'"></option>
+                    </select>
+                    <textarea rows="4" :placeholder="lang==='zh'?'您的留言':'Message'" class="w-full p-3 rounded-lg border focus:ring-2 focus:ring-un-blue outline-none"></textarea>
+                    <button class="w-full bg-un-blue text-white py-4 rounded-lg font-bold shadow-lg" x-text="lang==='zh'?'发送消息':'Send Message'"></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-12 border-t">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                <p class="text-sm text-gray-500" x-text="t('address')"></p>
+                <p class="text-sm text-gray-500" x-text="t('email')"></p>
+            </div>
+            <p class="text-xs text-gray-400 font-bold uppercase tracking-widest" x-text="t('copyright')"></p>
+        </div>
+    </footer>
+
+    <script>
+        function siteController() {
+            return {
+                lang: 'zh',
+                t(key) { return this.content[this.lang][key]; },
+                content: {
+                    zh: {
+                        brand: '北京云途(Yotoo)',
+                        nav: [{name:'首页',url:'#home'},{name:'关于',url:'#about'},{name:'专家',url:'#experts'},{name:'工作',url:'#work'},{name:'服务',url:'#services'},{name:'ECOSOC',url:'#ecosoc'}],
+                        heroTitle: '促进跨界伙伴关系，擘画可持续未来。',
+                        heroSubtitle: '我们依托全球专家网络，将前沿洞见转化为切实行动，驱动国际合作与可持续发展目标的实现。',
+                        btnExpert: '了解专家网络', btnImpact: '项目成果', btnEcosoc: '联合国咨商之路',
+                        propTitle: '我们的独特定位：知识与伙伴关系的催化剂',
+                        propCards: [
+                            {title:'专家驱动的智慧', desc:'连接一个由150余位学者与行业领袖构成的精研网络。'},
+                            {title:'搭建桥梁，召集对话', desc:'我们创建连接学术界、商界与政策制定者的对话平台。'},
+                            {title:'致力于实效成果', desc:'我们专注于将对话转化为具体的研究、项目与合作关系。'}
+                        ],
+                        aboutTitle: '不止于简单的叠加：定义我们的“催化”模式',
+                        aboutContent: '北京云途是一家使命驱动的知识中介与伙伴关系催化组织... 我们的核心价值在于扮演桥梁与催化剂。',
+                        ceoTitle: '首席执行官寄语',
+                        ceoQuote: '“获得联合国经社理事会咨商地位，将使我们能更有效地履行‘催化剂’的使命，为包容与可持续的全球发展贡献中国智慧。”',
+                        ceoName: '单婷婷',
+                        expTitle: '我们的核心资产：全球专家共同体',
+                        expDesc: '超过150位各领域专家的网络是我们的洞见引擎。',
+                        expPoints: [
+                            {title:'对政策制定者', desc:'提供立足行业、连接全球目标的扎实分析。'},
+                            {title:'对行业领袖', desc:'获取关于可持续发展趋势的前瞻洞察。'},
+                            {title:'对学术伙伴', desc:'将研究成果转化为实际应用与影响力。'}
+                        ],
+                        btnJoin: '表达加入意向',
+                        workTitle: '从对话到切实影响',
+                        projects: [
+                            {name:'碳中和经济学者论坛', tag:'产学研对话 | 2022', challenge:'弥合理论研究与产业转型之间的鸿沟。', outcome:'建立了持续对话渠道，提交了决策参考报告。', sdgs:[13, 9, 17]},
+                            {name:'战略性产业研究合作', tag:'应用研究 | 2022至今', challenge:'深入理解交通领域深度脱碳的经济路径。', outcome:'持续构建合作框架，计划产出政策白皮书。', sdgs:[9, 13, 8]}
+                        ],
+                        sdgTitle: '可持续发展目标承诺',
+                        sdgInstruction: '点击图标查看贡献',
+                        servTitle: '通过伙伴关系，放大您的影响力',
+                        servPillars: [
+                            {name:'智库与战略咨询', desc:'SDG引导下产业对接的市场分析与战略。'},
+                            {name:'能力建设', desc:'高管培训、青年领导力与专业认证。'},
+                            {name:'项目执行', desc:'国际交流项目与主题考察全流程。'},
+                            {name:'会员与生态', desc:'专属沙龙与为会员机构提供对接。'}
+                        ],
+                        collTitle: '我们的合作对象',
+                        audienceGuide: [
+                            {target:'国际组织', desc:'寻求政策咨询与对话平台。'},
+                            {target:'企业协会', desc:'寻求可持续发展战略与洞察。'},
+                            {target:'学术机构', desc:'寻求成果转化与联合设计。'}
+                        ],
+                        btnColl: '联系我们商讨合作',
+                        ecoTitle: '我们申请联合国经社理事会咨商地位之路',
+                        ecoPledge: '“我们郑重承诺，若获此资格，将充分利用我们的专家网络积极为经社理事会及其附属机构的工作做出实质性贡献。”',
+                        btnSupport: '发送支持信函',
+                        address: '中国北京市门头沟区石湖西路98号院5栋703',
+                        email: 'globalyotoo@gmail.com',
+                        copyright: '©2024 北京云途(Yotoo) 国际文化交流有限责任公司 版权所有'
+                    },
+                    en: {
+                        brand: 'Yuntu (Yotoo)',
+                        nav: [{name:'Home',url:'#home'},{name:'About',url:'#about'},{name:'Experts',url:'#experts'},{name:'Impact',url:'#work'},{name:'Services',url:'#services'},{name:'ECOSOC',url:'#ecosoc'}],
+                        heroTitle: 'Catalyzing Cross-Sector Partnerships for a Sustainable Future.',
+                        heroSubtitle: 'Leveraging a global network of expertise to translate insight into action, driving progress on the UN SDGs.',
+                        btnExpert: 'Expert Network', btnImpact: 'Explore Impact', btnEcosoc: 'ECOSOC Journey',
+                        propTitle: 'Our Unique Role: A Knowledge & Partnership Catalyst',
+                        propCards: [
+                            {title:'Expert-Led Intelligence', desc:'Access to a curated network of 150+ scholars and industry leaders.'},
+                            {title:'Bridge & Convene', desc:'Dialogue platforms connecting academia, business, and policymakers.'},
+                            {title:'Action-Oriented Outcomes', desc:'Translating dialogue into concrete research, projects, and partnerships.'}
+                        ],
+                        aboutTitle: 'Defining Our Catalyst Model',
+                        aboutContent: 'Beijing Yuntu is a mission-driven knowledge intermediary and partnership catalyst...',
+                        ceoTitle: 'Leadership Message',
+                        ceoQuote: '“Attaining UN ECOSOC status would empower us to integrate Chinese industrial practices with global objectives.”',
+                        ceoName: 'TINGTING SHAN',
+                        expTitle: 'Our Greatest Asset: A Global Community of Experts',
+                        expDesc: 'A network of over 150 specialists is the engine of our impact.',
+                        expPoints: [
+                            {title:'For Policy Makers', desc:'Grounded, sector-specific analysis.'},
+                            {title:'For Industry Leaders', desc:'Foresight on sustainability trends.'},
+                            {title:'For Academic Partners', desc:'Translating research into influence.'}
+                        ],
+                        btnJoin: 'Express Interest',
+                        workTitle: 'From Dialogue to Tangible Impact',
+                        projects: [
+                            {name:'Carbon Neutrality Forum', tag:'Dialogue | 2022', challenge:'Bridging theory and industrial practice.', outcome:'Established dialogue channels and policy reports.', sdgs:[13, 9, 17]},
+                            {name:'Strategic Industry Research', tag:'Research | Ongoing', challenge:'Decarbonization pathways in transport.', outcome:'Development of research frameworks and white papers.', sdgs:[9, 13, 8]}
+                        ],
+                        sdgTitle: 'Commitment to SDGs',
+                        sdgInstruction: 'Click any goal to see contributions',
+                        servTitle: 'Amplify Your Impact Through Partnership',
+                        servPillars: [
+                            {name:'Think Tank', desc:'Custom research and strategy for SDG alignment.'},
+                            {name:'Capacity Building', desc:'Executive training and youth leadership.'},
+                            {name:'Program Execution', desc:'Management of international exchange.'},
+                            {name:'Ecosystem Services', desc:'Exclusive salons and brokerage.'}
+                        ],
+                        collTitle: 'Who We Work With',
+                        audienceGuide: [
+                            {target:'Intl. Organizations', desc:'Policy advice and dialogue.'},
+                            {target:'Corporations', desc:'Strategy and market intelligence.'},
+                            {target:'Universities', desc:'Industry linkage and joint design.'}
+                        ],
+                        btnColl: 'Contact Us to Collaborate',
+                        ecoTitle: 'Our Pursuit of UN ECOSOC Consultative Status',
+                        ecoPledge: '“We pledge to actively contribute evidence-based sectoral analysis to the work of ECOSOC and its subsidiary bodies.”',
+                        btnSupport: 'Send Support Message',
+                        address: 'Room703 building 5, No.98 Lianshihuxi Road, Beijing',
+                        email: 'globalyotoo@gmail.com',
+                        copyright: '©2024 Beijing Yuntu(Yotoo) International Culture Exchange LLC'
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
